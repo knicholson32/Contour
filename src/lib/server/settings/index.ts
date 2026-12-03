@@ -23,6 +23,12 @@ export const TypeNames = {
 	'schedule.current.line': -1,
 	'schedule.current.type': '',
 	'schedule.ical.tourTitle': 'Tour',
+	// Rest planner --------------------------
+	'rest.habits.bedtime': '22:30',
+	'rest.habits.wake': '06:30',
+	'rest.habits.bodyTz': '',
+	'rest.habits.caffeineCutoffH': 6,
+	'rest.defaults.facility': 'berth',
 	// System --------------------------------
 	'system.debug': 0,
 	'system.lastSeenCommit': '',
@@ -65,6 +71,11 @@ export type ObjectType<T extends TypeName> =
 	T extends 'schedule.current.line' ? number : 	// Integer, -1 when unset
 	T extends 'schedule.current.type' ? string : 	// String, '7&7' | '8&6', '' when unset
 	T extends 'schedule.ical.tourTitle' ? string : // String, calendar event title
+	T extends 'rest.habits.bedtime' ? string : 		// String, 'HH:mm' body clock
+	T extends 'rest.habits.wake' ? string : 			// String, 'HH:mm' body clock
+	T extends 'rest.habits.bodyTz' ? string : 		// String, IANA zone, '' = general.timezone
+	T extends 'rest.habits.caffeineCutoffH' ? number : // Integer, hours
+	T extends 'rest.defaults.facility' ? string : // String, 'berth' | 'seat'
 	T extends 'system.debug' ? number : 					// Integer
 	T extends 'system.lastSeenCommit' ? string :  // String
 	T extends 'data.approaches.lastSync' ? number :	// Integer
@@ -132,6 +143,7 @@ export const get = async <T extends TypeName>(setting: T, settingVal?: SettingPa
 			case 'data.navData.validDate':
 			case 'data.airportData.lastSync':
 			case 'schedule.current.line':
+			case 'rest.habits.caffeineCutoffH':
 				return parseInt(settingVal.value) as ObjectType<T>;
 
 			// Float Conversion --------------------------------------------------------------------------
@@ -146,6 +158,10 @@ export const get = async <T extends TypeName>(setting: T, settingVal?: SettingPa
 			case 'tour.defaultStartApt':
 			case 'schedule.current.type':
 			case 'schedule.ical.tourTitle':
+			case 'rest.habits.bedtime':
+			case 'rest.habits.wake':
+			case 'rest.habits.bodyTz':
+			case 'rest.defaults.facility':
 			case 'data.approaches.source':
 			case 'data.navData.source':
 			case 'system.lastSeenCommit':

@@ -11,3 +11,4 @@ vite.config.js.timestamp-*
 .mcp.json
 /src/routes/test
 /prisma/dev.db
+/docs

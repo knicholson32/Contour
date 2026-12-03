@@ -9,6 +9,7 @@
 
   const logbookLinks = [
     { href: '/tools/seam', title: 'Seam & Vacations' },
+    { href: '/tools/rest', title: 'Red-Eye Rest' },
   ]
   
 </script>
